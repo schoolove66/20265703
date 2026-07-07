@@ -376,8 +376,15 @@ class DigestiveGame {
 
     // UI overlays hide/show
     document.getElementById('start-screen').classList.remove('active');
-    document.getElementById('gameover-screen').classList.add('hidden');
-    document.getElementById('clear-screen').classList.add('hidden');
+    
+    const overScreen = document.getElementById('gameover-screen');
+    overScreen.classList.remove('active');
+    overScreen.classList.add('hidden');
+    
+    const clearScreen = document.getElementById('clear-screen');
+    clearScreen.classList.remove('active');
+    clearScreen.classList.add('hidden');
+
     document.getElementById('ingame-ui').classList.remove('hidden');
 
     this.isRunning = true;
@@ -709,19 +716,30 @@ class DigestiveGame {
     if (this.health >= 80 && this.remainingTime <= 0.1) {
       document.getElementById('clear-score').innerText = `${this.score}점`;
       clearScreen.classList.remove('hidden');
+      clearScreen.classList.add('active');
       audio.playVictory();
     } else {
       // Game Over / Fail (became rabbit poop OR ran out of time without reaching golden poop)
       document.getElementById('over-score').innerText = `${this.score}점`;
       
-      const overStateEl = document.getElementById('over-score').nextElementSibling.querySelector('.res-val');
-      if (this.health <= 10) {
-        overStateEl.innerText = "토끼똥 (변비 오버)";
-      } else {
-        overStateEl.innerText = "보통 똥 (황금똥 미달)";
+      const overStateEl = document.getElementById('over-state');
+      if (overStateEl) {
+        if (this.health <= 10) {
+          overStateEl.innerText = "토끼똥 (변비 오버)";
+        } else {
+          overStateEl.innerText = "보통 똥 (황금똥 미달)";
+        }
+      }
+
+      // Pick a random health tip to display in the game over popup
+      const overTipEl = document.getElementById('over-tip');
+      if (overTipEl) {
+        const randomTip = HEALTH_TIPS[Math.floor(Math.random() * HEALTH_TIPS.length)];
+        overTipEl.innerText = randomTip;
       }
 
       overScreen.classList.remove('hidden');
+      overScreen.classList.add('active');
       audio.playGameOver();
     }
   }
