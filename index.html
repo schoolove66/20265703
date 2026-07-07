@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>식도에서 쾌변까지! - 소화기관 모험 게임</title>
+  <meta name="description" content="식도를 넘어온 음식물이 소화기관(입, 위장, 창자)을 통과해 황금똥이 되는 소화 모험 게임! 채소와 물을 먹어 최고의 똥으로 거듭나세요!">
+  
+  <!-- SEO & Open Graph -->
+  <meta property="og:title" content="식도에서 쾌변까지! - 소화기관 모험 게임">
+  <meta property="og:description" content="채소와 물을 먹어 황금똥이 되자! 건강한 소화기관 모험 게임.">
+  <meta property="og:type" content="website">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Background Ambient Glow -->
+  <div class="ambient-glow"></div>
+
+  <!-- Main Container -->
+  <main id="app-container">
+    
+    <!-- Sidebar for Game Status (Desktop Mode) -->
+    <aside id="info-sidebar">
+      <div class="sidebar-header">
+        <h1>식도에서<br><span>쾌변까지!</span></h1>
+        <p class="subtitle">소화기관 모험기</p>
+      </div>
+
+      <div class="stats-panel">
+        <div class="stat-card">
+          <i class="fa-solid fa-clock icon-orange"></i>
+          <div>
+            <div class="stat-label">남은 시간</div>
+            <div class="stat-value" id="sidebar-time">90s</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <i class="fa-solid fa-star icon-yellow"></i>
+          <div>
+            <div class="stat-label">소화 점수</div>
+            <div class="stat-value" id="sidebar-score">0</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <i class="fa-solid fa-heart-pulse icon-red"></i>
+          <div>
+            <div class="stat-label">똥 상태</div>
+            <div class="stat-value" id="sidebar-state">보통똥 (50%)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tips-card">
+        <h3><i class="fa-solid fa-lightbulb"></i> 건강 비결 한마디</h3>
+        <p id="dynamic-tip">음식을 골고루 꼭꼭 씹어 먹으면 소화기관들이 아주 기뻐해요!</p>
+      </div>
+
+      <div class="sidebar-footer">
+        <p>친구들에게 보내는 건강 메시지:</p>
+        <strong>"몸에 좋은 음식을 먹자! 🌱"</strong>
+      </div>
+    </aside>
+
+    <!-- Game Screen Area -->
+    <section id="game-viewport">
+      
+      <!-- Start Screen Overlay -->
+      <div id="start-screen" class="overlay active">
+        <div class="overlay-content">
+          <div class="logo-animation">
+            <div class="cute-poop-logo">💩</div>
+            <div class="sparkle s1">✨</div>
+            <div class="sparkle s2">✨</div>
+          </div>
+          <h2 class="title-logo">식도에서 쾌변까지!</h2>
+          <p class="tagline">건강한 똥을 만들기 위한 소화기관 모험</p>
+
+          <div class="how-to-play">
+            <h3><i class="fa-solid fa-gamepad"></i> 게임 방법</h3>
+            <ul>
+              <li><span class="key-tag">드래그 / 터치</span> 캐릭터를 움직여 떨어지는 음식을 먹으세요.</li>
+              <li><span class="item-tag item-veg">🥦 채소</span>를 먹으면 몸이 깨끗해지고 <strong>+10점</strong>!</li>
+              <li><span class="item-tag item-water">💧 물방울</span>을 먹으면 이동 속도가 빨라져요!</li>
+              <li><span class="item-tag item-meat">🥩 고기</span>를 많이 먹으면 딱딱해져서 <strong>-20점</strong>!</li>
+              <li><span class="danger-tag">🐰 토끼똥</span>이 되면 <strong>게임 오버(변비)</strong>가 됩니다.</li>
+              <li><span class="victory-tag">👑 황금똥</span>으로 90초를 살아남아 <strong>쾌변 클리어</strong>를 노려보세요!</li>
+            </ul>
+          </div>
+
+          <div class="control-row">
+            <button id="btn-start" class="btn btn-primary btn-glow">
+              <i class="fa-solid fa-play"></i> 모험 시작하기
+            </button>
+            <button id="btn-sound-toggle" class="btn btn-secondary">
+              <i class="fa-solid fa-volume-high" id="sound-icon"></i> 사운드 켬
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- In-Game UI Overlay -->
+      <div id="ingame-ui">
+        <div class="top-bar">
+          <div class="mini-stat">
+            <span class="stage-badge" id="hud-stage">입 (Mouth)</span>
+          </div>
+          <div class="timer-hud">
+            <span id="hud-timer">90.0</span>s
+          </div>
+          <div class="score-hud">
+            <span id="hud-score">0</span>점
+          </div>
+        </div>
+
+        <!-- Health/State Progress Bar -->
+        <div class="health-container">
+          <div class="health-labels">
+            <span>토끼똥</span>
+            <span>딱딱똥</span>
+            <span>보통똥</span>
+            <span class="golden-label">황금똥 ✨</span>
+          </div>
+          <div class="health-bar-track">
+            <div id="health-bar-fill"></div>
+            <div id="health-bar-marker" style="left: 50%;">💩</div>
+          </div>
+        </div>
+
+        <!-- Stage Notification Alert (Mouth -> Stomach -> Intestines) -->
+        <div id="stage-banner" class="hidden">
+          <h2 id="stage-banner-title">위장 진입!</h2>
+          <p id="stage-banner-sub">위산과 꼬물꼬물 움직이는 소화가 시작됩니다.</p>
+        </div>
+      </div>
+
+      <!-- Game Over (Constipation) Screen Overlay -->
+      <div id="gameover-screen" class="overlay hidden">
+        <div class="overlay-content">
+          <div class="icon-illustration face-sad">
+            <div class="constipation-character">
+              👤💤
+              <div class="pain-sweat">💦</div>
+            </div>
+            <div class="rabbit-poop-ill">💩</div>
+          </div>
+          <h2 class="alert-title text-red">아이쿠, 변비에 걸렸어요! 😭</h2>
+          <p class="alert-desc">고기를 너무 많이 먹어서 아기 똥이 단단한 토끼똥이 되고 말았어요. 주인님이 화장실에서 끙끙 앓고 있어요!</p>
+
+          <div class="result-stats">
+            <div class="res-card">
+              <div class="res-lbl">최종 점수</div>
+              <div class="res-val" id="over-score">0점</div>
+            </div>
+            <div class="res-card">
+              <div class="res-lbl">최종 상태</div>
+              <div class="res-val text-red">토끼똥 (변비)</div>
+            </div>
+          </div>
+
+          <div class="health-tip-box">
+            <h4>💡 영양사의 건강 꿀팁</h4>
+            <p>고기나 기름진 음식을 먹을 때는 꼭 채소와 물을 듬뿍 먹어야 부드러운 똥으로 내려갈 수 있어요!</p>
+          </div>
+
+          <button id="btn-restart-over" class="btn btn-danger btn-glow">
+            <i class="fa-solid fa-arrow-rotate-left"></i> 다시 도전하기
+          </button>
+        </div>
+      </div>
+
+      <!-- Game Clear (Golden Poop / Smooth Defecation) Screen Overlay -->
+      <div id="clear-screen" class="overlay hidden">
+        <div class="overlay-content">
+          <div class="icon-illustration face-happy">
+            <div class="toilet-sparkle">🚽✨</div>
+            <div class="golden-poop-ill">👑💩✨</div>
+          </div>
+          <h2 class="alert-title text-green">황금똥 쾌변 대성공! 🎉</h2>
+          <p class="alert-desc">소화기관들이 열심히 일했고, 채소와 물을 충분히 섭취하여 멋지고 건강한 황금똥이 완성되었습니다! 주인님이 날아갈 듯 시원해합니다!</p>
+
+          <div class="result-stats">
+            <div class="res-card">
+              <div class="res-lbl">최종 점수</div>
+              <div class="res-val" id="clear-score">0점</div>
+            </div>
+            <div class="res-card">
+              <div class="res-lbl">최종 똥 상태</div>
+              <div class="res-val text-yellow">빛나는 황금똥 ✨</div>
+            </div>
+          </div>
+
+          <div class="health-message-box">
+            <i class="fa-solid fa-heart-pulse text-red"></i>
+            <p class="health-slogan">"몸에 좋은 음식을 먹자! 🌱"</p>
+            <p class="health-sub">물과 신선한 채소를 골고루 섭취하여 평생 건강한 소화 습관을 길러요!</p>
+          </div>
+
+          <button id="btn-restart-clear" class="btn btn-success btn-glow">
+            <i class="fa-solid fa-play"></i> 한 번 더 하기
+          </button>
+        </div>
+      </div>
+
+      <!-- HTML5 Game Canvas -->
+      <canvas id="game-canvas"></canvas>
+
+    </section>
+  </main>
+
+  <!-- Audio Context scripts will be initialized inside game.js -->
+  <script src="game.js"></script>
+</body>
+</html>
